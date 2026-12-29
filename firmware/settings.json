@@ -1,0 +1,17 @@
+{
+  "volume": 0.5,
+  "brightness": 0.8,
+  "dim_brightness": 0.15,
+  "dim_after_seconds": 30,
+  "screen_off_after_seconds": 120,
+  "deep_sleep_after_seconds": 3600,
+  "led_brightness": 0.1,
+  "settle_seconds": 1.0,
+  "alarm_repeats": 5,
+  "modes": {
+    "long_a":  {"name": "Focus",      "minutes": 25, "color": "#FF375F", "color2": "#FF9F0A", "sound": "focus.wav"},
+    "long_b":  {"name": "Long break", "minutes": 15, "color": "#0A84FF", "color2": "#64D2FF", "sound": "long_break.wav"},
+    "short_a": {"name": "Break",      "minutes": 5,  "color": "#30D158", "color2": "#B4F04A", "sound": "break.wav"},
+    "short_b": {"name": "Deep work",  "minutes": 50, "color": "#BF5AF2", "color2": "#6E6CFF", "sound": "deep_work.wav"}
+  }
+}
