@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
 from simulator import A, FLAT, HOLD_A, LONG_A, LONG_B, SHORT_A, SHORT_B, Simulator
 
-GEIST = ROOT.parent / "node_modules/next/dist/next-devtools/server/font/geist-latin.woff2"
+GEIST = ROOT.parent / "my-page/node_modules/next/dist/next-devtools/server/font/geist-latin.woff2"
 SCALE = 3
 
 

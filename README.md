@@ -105,3 +105,19 @@ The printed case is in [enclosure/](enclosure/README.md); v2 is the current one.
 ## Not done yet
 
 - Deep sleep and waking from it haven't been tried on the board yet.
+
+## License
+
+Copyright (c) 2026 Jasmin John Joseph.
+
+| What | License | In short |
+|---|---|---|
+| Everything in `enclosure/`: the case design, print files and pictures | [CC BY-NC 4.0](enclosure/LICENSE) | Print it, change it and share it, with credit. No selling. |
+| Everything else: the code, sounds and screens | [MIT](LICENSE) | Use, change and share it. Keep the copyright notice. |
+
+Other people's work, under their own licenses:
+
+- The Geist typeface in `firmware/ui/`, under the SIL Open Font License.
+- Adafruit's PyBadge board model, shown in some pictures in `enclosure/`. It's
+  [MIT licensed](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/LICENSE),
+  copyright (c) 2016 Adafruit Industries. The board itself is Adafruit's design.

@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-GEIST = ROOT.parent / "node_modules/next/dist/next-devtools/server/font/geist-latin.woff2"
+GEIST = ROOT.parent / "my-page/node_modules/next/dist/next-devtools/server/font/geist-latin.woff2"
 OUT = ROOT / "firmware" / "ui"
 
 RING_SIZE, RING_WIDTH, SEGMENTS, CAP = 120, 9, 60, 13
