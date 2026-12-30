@@ -6,6 +6,8 @@ A timer you control by turning it. Runs CircuitPython on an Adafruit PyBadge
 (product 4200, also in starter kit 4623). The PyBadge LC won't work: it has no
 motion sensor.
 
+**3D-printed case:** [print files and assembly guide on MakerWorld](https://makerworld.com/en/models/3978573-pomodoro-cube-desk-timer-using-adafruit-pybadge)
+
 | Position | Action |
 |---|---|
 | Normal badge orientation (`long_a`) | Focus, 25 min |
@@ -48,25 +50,69 @@ up to 5 times; picking it up silences it.
 
 ## Install
 
-1. Download the CircuitPython `.uf2` from <https://circuitpython.org/board/pybadge/>.
-   Installing it replaces whatever program is on the board now.
-2. Connect the PyBadge with a USB **data** cable, switch it on, and double-press
-   reset. A drive whose name ends in `BOOT` appears. Drag the `.uf2` onto it. The
-   board restarts as a drive called `CIRCUITPY`.
-3. From this folder, install the libraries, then copy the firmware. The copy
-   overwrites any `code.py` already on the board.
+Works on Windows and Mac, with no Terminal needed. Tested with CircuitPython 11.0.1.
+You need a USB **data** cable; some cables only charge.
 
-   ```bash
-   python3 -m venv .venv && .venv/bin/pip install circup
-   ```
-   ```bash
-   .venv/bin/circup --path /Volumes/CIRCUITPY install adafruit_lis3dh neopixel
-   ```
-   ```bash
-   cp -RX firmware/. /Volumes/CIRCUITPY/
-   ```
-4. Follow the three setup screens, pressing A for each. This teaches the board how
-   its sensor is mounted, and is saved. To redo it, hold **Start** while switching on.
+**1. Download three things**
+
+- **CircuitPython:** the `.uf2` file from <https://circuitpython.org/board/pybadge/>.
+- **Libraries:** the bundle from <https://circuitpython.org/libraries> whose number
+  matches your CircuitPython version, such as "Version 11.x". Unzip it.
+- **This project:** on [its GitHub page](https://github.com/jasminjoseph/pomodoro-cube),
+  choose **Code**, then **Download ZIP**. Unzip it.
+
+**2. Put CircuitPython on the PyBadge**
+
+This replaces whatever program is on the board now.
+
+1. Connect the PyBadge to your computer and switch it on.
+2. Press its reset button twice, quickly. A drive whose name ends in `BOOT` appears.
+3. Drag the `.uf2` file onto that drive. The board restarts, and a drive called
+   `CIRCUITPY` appears.
+
+**3. Copy the libraries**
+
+Open the `lib` folder in the unzipped bundle. Copy these four items into the `lib`
+folder on `CIRCUITPY`. If it has no `lib` folder, make one.
+
+- `adafruit_bus_device` (a folder)
+- `adafruit_lis3dh.mpy`
+- `adafruit_pixelbuf.mpy`
+- `neopixel.mpy`
+
+**4. Copy the timer**
+
+Open the `firmware` folder in the unzipped project. Copy everything **inside** it onto
+`CIRCUITPY`, not the `firmware` folder itself. Choose Replace if asked. `CIRCUITPY`
+should then show `code.py`, `cube_core.py`, `ui.py`, `settings.json`, and the folders
+`lib`, `sounds` and `ui`.
+
+**5. Set it up**
+
+Wait for the copy to finish; the timer starts by itself. If it doesn't, press reset
+once. Follow the three setup screens, pressing A for each. This teaches the board how
+its sensor is mounted, and is saved. To redo it, hold **Start** while switching on.
+
+**If the screen stays blank or shows an error,** check that all four libraries are in
+`lib` and that the bundle's number matches your CircuitPython version. The version is
+in `boot_out.txt` on `CIRCUITPY`.
+
+<details>
+<summary>Prefer the Terminal? (Mac)</summary>
+
+After step 2, run these from the project folder instead of steps 3 and 4:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install circup
+```
+```bash
+.venv/bin/circup --path /Volumes/CIRCUITPY install adafruit_lis3dh neopixel
+```
+```bash
+cp -RX firmware/. /Volumes/CIRCUITPY/
+```
+
+</details>
 
 ## Try it on the bare board
 
@@ -100,24 +146,15 @@ The two drawing tools need Pillow: `.venv/bin/pip install Pillow`. The typeface 
 
 Run the tests with `python3 -m unittest discover -s tests`.
 
-The printed case is in [enclosure/](enclosure/README.md); v2 is the current one.
-
 ## Not done yet
 
 - Deep sleep and waking from it haven't been tried on the board yet.
 
 ## License
 
-Copyright (c) 2026 Jasmin John Joseph.
+Copyright (c) 2026 Jasmin John Joseph. Everything in this repo is under the
+[MIT license](LICENSE): use, change and share it, and keep the copyright notice. The
+one exception is the Geist typeface in `firmware/ui/`, which is under the SIL Open Font
+License.
 
-| What | License | In short |
-|---|---|---|
-| Everything in `enclosure/`: the case design, print files and pictures | [CC BY-NC 4.0](enclosure/LICENSE) | Print it, change it and share it, with credit. No selling. |
-| Everything else: the code, sounds and screens | [MIT](LICENSE) | Use, change and share it. Keep the copyright notice. |
-
-Other people's work, under their own licenses:
-
-- The Geist typeface in `firmware/ui/`, under the SIL Open Font License.
-- Adafruit's PyBadge board model, shown in some pictures in `enclosure/`. It's
-  [MIT licensed](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/LICENSE),
-  copyright (c) 2016 Adafruit Industries. The board itself is Adafruit's design.
+The case design isn't part of this repo. It has its own license, shown on MakerWorld.
